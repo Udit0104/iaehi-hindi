@@ -166,30 +166,31 @@ export default function FormDialog({
   const handleFinalSubmit = () => {
     let dep, gen, age;
     let roleName;
+    // Always store English values in the database regardless of UI language
     if (departmentValue === "other") {
       dep = otherDepartment;
     } else {
       departments.forEach((e) => {
         if (e._id === departmentValue) {
-          dep = language === "hi" && e.titleHindi ? e.titleHindi : e.title;
+          dep = e.title; // Use English title
         }
       });
     }
+
     ageGroups.forEach((e) => {
       if (e.id == ageGroupValue) {
-        age = language === "hi" && e.titleHindi ? e.titleHindi : e.title;
-      }
-    });
-    genderGroups.forEach((e) => {
-      if (e.id == gender) {
-        gen = language === "hi" && e.titleHindi ? e.titleHindi : e.title;
+        age = e.title; // Use English title
       }
     });
 
-     const selectedRole = roles.find(role => role._id === roleValue);
-      roleName = selectedRole
-        ? (language === "hi" && selectedRole.nameHindi ? selectedRole.nameHindi : selectedRole.name)
-        : "";
+    genderGroups.forEach((e) => {
+      if (e.id == gender) {
+        gen = e.title; // Use English title
+      }
+    });
+
+    const selectedRole = roles.find((role) => role._id === roleValue);
+    roleName = selectedRole ? selectedRole.name : ""; // Use English name
 
 
     const subdep = subdepartmentOptions.find(opt => opt.id === subdepartment)?.title || "";
