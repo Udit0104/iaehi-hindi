@@ -1,10 +1,12 @@
 // filepath: exportUsersToExcel.js
 const mongoose = require('mongoose');
+const dotenv = require("dotenv");
+dotenv.config();
 const XLSX = require('xlsx');
 const User = require('../backend/models/User'); // Adjust path if needed
 
 // Connect to MongoDB
-mongoose.connect('mongodb+srv://udithap145:B7gRCyOnpZXbw9z0@cluster0.j0loweg.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0', {
+mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 });
